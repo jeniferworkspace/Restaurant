@@ -1,0 +1,66 @@
+/* Copyright (C) efficientworks.co.uk - All Rights Reserved
+ * Unauthorized copying of this file, via any medium is strictly prohibited
+ * Proprietary and confidential
+ * Written by Jose <josephvijayakumar.j@gmail.com>, Auto Generated Code; August 2021
+ */
+
+import { GraphQLFloat, GraphQLID, GraphQLString } from "graphql";
+var GraphQLDate = require('graphql-date')
+{{{imports}}}
+import { MessageType } from "../typedefs/messages";
+import { httpcodes } from "../../config/httpcodes";
+
+// Insert
+export const {{createQuery}} = {
+  type: MessageType,
+  args: {{fieldsObj}},
+    async resolve(parent: any, args: any, context: any) {
+    const {{name}} = await {{table}}.save(args);
+    var data = {
+      successful: 1,
+      insertId: {{name}}.id,
+      message: context.contextReq.__("Inserted Successfully"),
+    };
+    return data;
+  },
+};
+// Update
+export const {{updateQuery}} = {
+  type: MessageType,
+  args: {{fieldsObj}},
+  async resolve(parent: any, args: any, context: any) {
+    const {{{fieldArgs}}} = args;
+    const {id} = args;
+
+    const fineone = await {{table}}.findOne({ where: { id }});
+    if (!fineone) {
+      let data = {
+        successful: 0,
+        message: context.contextReq.__("Not Found"),
+      };
+      return data;
+    } else {
+     await {{table}}.update({id},{{{fieldArgs}}});
+      var data = {
+        successful: 1,
+        message: context.contextReq.__("Updated Successfully"),
+      };
+      return data;
+    }
+  }
+};
+// Delete
+export const {{deleteQuery}} = {
+  type: MessageType,
+  args: {{fieldsObj}},
+  async resolve(parent: any, args: any, context: any) {
+    const { id ,is_active} = args;
+    // Not deleting actual records, just making is_active as 0 //
+    await {{table}}.update({id},{is_active});
+    var data = {
+      successful: 1,
+      message: context.contextReq.__("Deleted Successfully"),
+    };
+    return data;
+  },
+};

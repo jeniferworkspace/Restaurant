@@ -1,0 +1,212 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epos registration-email</title>
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <!-- internal style -->
+    <style>
+      /* reset the default values */ * { margin: 0; padding: 0; box-sizing:
+      border-box; } .sections { max-width: 600px; margin: 0 auto; height: 90vh;
+      } .des-align { max-width: 400px; margin: 0 auto; text-align: left; } .row
+      { font-size: 0.8rem; } /* media query */ @media (max-width: 390px) {
+      .sections { max-width: 100%; height: 100%; padding: 20px; } .des-align {
+      max-width: 320px; margin: 0 auto; text-align: left; } .bar-space {
+      padding: 0px 3px; } .row { font-size: 0.6rem; } } @media (max-width:
+      280px) { .row { font-size: 0.44rem; } .bar { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sections fsi">
+        <div style="padding: 1.3em; background-color: rgb(243, 244, 246);">
+          <!-- main content -->
+          <div
+            style="background: url('{{base_url}}registration-bg.png'); background-position: top left; background-size: contain; background-repeat: no-repeat; background-color: white;"
+          >
+            <table align="center" style="width: 100%;">
+              <!-- logo -->
+              <tr>
+                <td style="text-align: center; padding: 10px 0;">
+                  <img
+                    src="{{base_url}}header-logo.png"
+                    alt="eezzypos-logo"
+                    width="100px"
+                  />
+                </td>
+              </tr>
+              <!-- profile-logo -->
+              <tr>
+                <td style="text-align: center; padding: 10px 0;">
+                  <img
+                    src="{{base_url}}profile-icon.png"
+                    alt="profile-logo"
+                    width="50px"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <p
+                    class="fsi"
+                    style="text-align: center; color: rgba(107, 114, 128, 1); font-size: 1rem; font-weight: 400; font-family: 'Poppins', sans-serif;"
+                  >Dear {{firstname}}</p>
+                </td>
+              </tr>
+              <!-- action command -->
+              <tr>
+                <td
+                  class="fsi"
+                  style="text-align: center; padding: 1em 0; font-weight: 700; font-size: 1.5em; color: rgba(55, 65, 81, 1); font-family: 'Poppins', sans-serif;"
+                >
+                  {{#if "type == 'business_admin'"}}
+                    Your Registration is
+                    <br />
+                    successful.
+                  {{else}}
+                    Your Outlet is added
+                    <br />
+                    successfully.
+                  {{/if}}
+                </td>
+              </tr>
+              <tr>
+                <td style="text-align: center;">
+                  <button
+                    style="
+                                            font-family: 'Poppins', sans-serif;
+                                            padding: 1.125em 4.063em;
+                                            background-color: rgb(37, 99, 236);
+                                            border: none;
+                                            border-radius: 10px;
+                                            color: rgba(255, 255, 255, 1);
+                                            font-size: 0.8rem;
+                                            font-weight: 400;
+                                            box-shadow: 0px 6px 10px 0px rgba(64, 122, 245, 0.16);
+                                        "
+                  >
+                    <a
+                      style="color: white; text-decoration: none;"
+                      href="{{base_url}}#/login"
+                    > Open eezzy POS </a>
+                  </button>
+                </td>
+              </tr>
+              <!-- instructions -->
+              <tr>
+                <td>
+                  <p
+                    style="font-family: 'Poppins', sans-serif; color: rgba(107, 114, 128, 1); font-weight: 600; padding: 2em 0; text-align: center; font-size: 0.8rem;"
+                  >Please use the following details to login</p>
+                </td>
+              </tr>
+            </table>
+            <!-- register section -->
+            <table
+              style="margin: auto; border-radius: 8px; box-shadow: 0px 8px 19px rgba(64, 122, 245, 0.11); border: 1px solid rgba(229, 231, 235, 1); border-collapse: collapse; text-align-last: left;"
+            >
+              <tr style="border-collapse: collapse;">
+                <th
+                  style="font-weight: 600; color: rgba(0, 0, 0, 1); font-size: 0.7rem; font-family: 'Poppins', sans-serif; border: 1px solid rgba(229, 231, 235, 1); padding: 0.7em;"
+                >User Email</th>
+                <td>
+                  <a
+                    style="color: rgb(37, 99, 236); padding: 0.7em; font-weight: 600; font-size: 0.7rem; font-family: 'Poppins', sans-serif;"
+                    href="#"
+                  >{{email}}</a>
+                </td>
+              </tr>
+              <tr>
+                <th
+                  style="font-family: 'Poppins', sans-serif; font-weight: 600; border: 1px solid rgba(229, 231, 235, 1); color: rgba(0, 0, 0, 1); font-size: 0.7rem; padding: 0.7em;"
+                >Password</th>
+                <td
+                  style="padding: 0.7em; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.7rem; color: rgba(55, 65, 81, 1); border: 1px solid rgba(229, 231, 235, 1);"
+                >
+                  {{password}}
+                </td>
+              </tr>
+               <tr></tr>
+                <th
+                  style="font-family: 'Poppins', sans-serif; font-weight: 600; border: 1px solid rgba(229, 231, 235, 1); color: rgba(0, 0, 0, 1); font-size: 0.7rem; padding: 0.7em;"
+                >Outlet Register ID</th>
+                <td
+                  style="padding: 0.7em; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.7rem; color: rgba(55, 65, 81, 1); border: 1px solid rgba(229, 231, 235, 1);"
+                >
+                  {{outlet_reg_id}}
+                </td>
+              </tr>
+            </table>
+            <!-- greetings section -->
+            <table
+              align="center"
+              style="width: 100%; text-align: center; padding: 10px 0;"
+            >
+              <tr>
+                <td>
+                  <p
+                    style="
+                                            font-family: 'Poppins', sans-serif;
+                                            color: rgba(107, 114, 128, 1);
+                                            font-weight: 600;
+                                            padding-top: 1.4em;
+                                            padding-bottom: 2.4em;
+                                            font-size: 0.8rem;
+                                            border-bottom: 1px solid rgba(229, 231, 235, 1);
+                                        "
+                  >
+                    welcome and thanks!
+                  </p>
+                </td>
+              </tr>
+            </table>
+            <!-- footer -->
+            <table style="width: 100%; padding: 1em;">
+              <tr>
+                <td>
+                  <p
+                    style="font-family: 'Poppins', sans-serif; color: rgba(107, 114, 128, 1); font-weight: 500; text-align: center; font-size: 0.8rem;"
+                  >You received this email because you are customer with eezzy
+                    POS.</p>
+                </td>
+              </tr>
+              <!-- terms links -->
+              <tr>
+                <td
+                  class="fsi"
+                  style="cursor: pointer; font-weight: 500; font-family: 'Poppins', sans-serif;"
+                >
+                  <div style="display: table; margin: 0 auto;">
+                    <a
+                      class="row"
+                      style="color: rgb(37, 99, 236); display: table-cell;"
+                      href="{{website_url_link}}/privacy-policy" 
+                    >
+                      Privacy Policy
+                      <span
+                        class="bar-space bar"
+                        style="padding: 0 3px; color: black;"
+                      >|</span>
+                    </a>
+                    <a
+                      class="row"
+                      style="color: rgb(37, 99, 236); display: table-cell;"
+                      href="{{website_url_link}}" 
+                    > Website</a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

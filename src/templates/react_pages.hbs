@@ -1,0 +1,21 @@
+/* Copyright (C) efficientworks.co.uk - All Rights Reserved
+ * Unauthorized copying of this file, via any medium is strictly prohibited
+ * Proprietary and confidential
+ * Contact <ravi.raya@gmail.com>, Auto Generated Code October 2021 
+ */
+import React from "react";
+import PageHeader from "../Layouts/Core/PageHeader/PageHeader";
+import Layout from "../Layouts/Layout";
+{{{imports}}}
+
+const breadCrumbs = {{{breadCrumbs}}};
+
+const {{title}} = () => {
+  return (
+    <Layout>
+      <PageHeader title="{{page}}" breadcrumbs={breadCrumbs} />
+      <{{page}} title="{{page}}" />
+    </Layout>
+  );
+};
+export default {{title}};

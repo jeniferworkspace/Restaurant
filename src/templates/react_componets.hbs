@@ -1,0 +1,120 @@
+/* Copyright (C) efficientworks.co.uk - All Rights Reserved
+ * Unauthorized copying of this file, via any medium is strictly prohibited
+ * Proprietary and confidential
+ * Contact <ravi.raya@gmail.com>, Auto Generated Code October 2021 
+ */
+import React, { useState, useEffect } from "react";
+import { Button, Icon, Input, Parent } from "../../Component/index";
+import ContainerSection from "../ContainerSection/ContainerSection";
+import { PlusIcon, UserGroupIcon } from "@heroicons/react/solid";
+import ListTable from "../../Component/ListTable";
+import SlideOverlay from "../../Component/SlideOverlay/SlideOverlay";
+import { useQuery } from "@apollo/client";
+import { GETQUERY } from "../../GraphqlQuery/Query/Query";
+import DataNotFound from "../DataNotFound/DataNotFound";
+
+interface {{propsName}} {
+  title: string;
+}
+
+const {{componentName}}: React.FC<{{propsName}}> = ({}) => {
+  const [active, setActive] = useState(1);
+  const [open, setOpen] = useState(false);
+  const [sliderTitle, setSliderTitle] = useState("");
+  const [apiResultArray, setApiResultArray] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [singleObj, setSingleObj] = useState({});
+
+const sliderOpen = (value: any, title: string) => {
+  setSingleObj({{{fieldsObj}}});
+  setOpen(value);
+  setSliderTitle(title);
+};
+const { loading, error, data } = useQuery(GETQUERY);
+
+  const loadData = (values: any, from: string) => {
+    if (from === "add") {
+      const newArray: any = [...apiResultArray, values.data.create{{componentName}}];
+
+      setApiResultArray(newArray);
+    } else {
+      const newArray: any = apiResultArray.map((item: any) => {
+        if (item.id === values.data.update{{componentName}}.id) {
+          return values.data.update{{componentName}};
+        }
+        return item;
+      });
+    }
+  };
+
+    const getSingleObj = (id: number, value: any, title: string) => {
+    const Obj: any = apiResultArray.find((obj: { id: any }) => obj.id === id);
+
+    setSingleObj(Obj);
+    setOpen(value);
+    setSliderTitle(title);
+  };
+  useEffect(() => {
+    if (data) setApiResultArray(data.getAll{{componentName}});
+  }, [data]);
+    return (
+    <Parent className="px-11 pb-9">
+      <ContainerSection className="bg-white overflow-hidden rounded-lg shadow-custom px-5 py-5 mt-3">
+        <Parent className="md:flex md:items-center md:justify-between">
+          <Parent className="flex-1 min-w-0">
+            <Input
+              name="search"
+              className="shadow-sm focus:border-blue-600 block px-3 py-3 text-xs border-gray-200 text-gray-400 rounded-md font-roboto font-normal"
+              id="search"
+              placeHolder="Search"
+              type="text"
+              labelText="Search"
+              labelClass="block text-sm font-roboto font-medium text-gray-600 pb-1"
+            />
+          </Parent>
+          <Parent className="flex-shrink-0 flex-1">
+            <Parent className="flex justify-end">
+              <Button
+                text="Add {{componentName}}"
+                className="group inline-flex items-center mr-4 px-3 py-3 border border-transparent shadow-custom text-sm font-roboto font-medium rounded-md text-gray-400 bg-white hover:text-white hover:bg-blue-600 focus:outline-none"
+                onClick={() => sliderOpen(true, "Add {{componentName}}")}
+              >
+                <Icon
+                  tag={PlusIcon}
+                  className="h-5 w-5 mr-2.5 group-hover:text-white text-blue-600"
+                />
+              </Button>
+            </Parent>
+          </Parent>
+        </Parent>
+        {apiResultArray.length > 0 ? (
+          <ListTable
+            onClick={sliderOpen}
+            resultData={apiResultArray}
+            getSingleObj={getSingleObj}
+          />
+        ) : (
+          <DataNotFound
+            textClassName="py-3 text-sm text-gray-400 font-roboto font-normal text-center "
+            textString="{{componentName}} are not available. Click Add {{componentName}} to create new {{componentName}}"
+            iconClassName="h-16 w-16 text-blue-600 m-auto mb-2"
+            iconTag={UserGroupIcon}
+          />
+        )}
+
+        <SlideOverlay
+          open={open}
+          setOpen={setOpen}
+          title={sliderTitle}
+          from="users"
+          overLayWidth="max-w-md"
+          reloadData={loadData}
+          userObj={singleObj}
+        />
+      </ContainerSection>
+    </Parent>
+  );
+};
+
+export default {{componentName}};
+

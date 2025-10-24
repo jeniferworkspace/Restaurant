@@ -1,0 +1,143 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epos deactivated-email</title>
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <!-- internal style -->
+    <style>
+      /* reset the default values */ * { margin: 0; padding: 0; box-sizing:
+      border-box; } .sections { max-width: 600px; margin: 0 auto; height: 90vh;
+      } .des-align { max-width: 400px; margin: 0 auto; text-align: center; }
+      .row{ font-size: 0.8rem; } /* media query */ @media (max-width: 390px) {
+      .sections { max-width: 100%; height: 100%; padding: 20px; } .des-align {
+      max-width: 320px; margin: 0 auto; text-align: center; } .bar-space {
+      padding: 0px 3px; } .row{ font-size: 0.6rem; } } @media (max-width: 280px)
+      { .row{ font-size: 0.44rem; } .bar{ display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sections fsi">
+        <div style="padding: 1.3em;">
+          <!-- main content -->
+          <div
+            style="text-align: center; background: url({{base_url}}  'deactivation-bg.png); background-position: top left; background-size: contain; background-repeat: no-repeat; background-color: white;"
+          >
+            <table align="center" style="width: 100%">
+              <!-- logo -->
+              <tr>
+                <td style="text-align: center;padding: 15px 0">
+                  <img
+                    src="{{base_url}}header-logo.png"
+                    alt="rivpay-logo"
+                    width="100px"
+                  />
+                </td>
+              </tr>
+              <!-- profile-logo -->
+              <tr>
+                <td style="text-align: center; padding: 10px 0">
+                  <img
+                    src="{{base_url}}profile-icon.png"
+                    alt="profile-logo"
+                    width="50px"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <p
+                    class="fsi"
+                    style="text-align: center; color: rgba(107, 114, 128, 1); font-size: 1rem; font-weight: 400; font-family: 'Poppins', sans-serif"
+                  >
+                    Dear
+                    {{contact_name}}
+                  </p>
+                </td>
+              </tr>
+              <!-- action command -->
+              <tr>
+                <td
+                  class="fsi"
+                  style="text-align: center; padding: 1em 0; font-weight: 700; font-size: 1.5em; color: rgba(55, 65, 81, 1); font-family: 'Poppins', sans-serif"
+                >
+                  Your Account has been
+                  <br />
+                  <span style="color: red;">Deactivated</span>.
+                </td>
+              </tr>
+              <!-- instructions -->
+              <tr>
+                <td>
+                  <p
+                    class="des-align"
+                    style="font-family: 'Poppins', sans-serif; color: rgba(107, 114, 128, 1); font-weight: 600; padding-bottom: 3em ; font-size: 0.8rem; border-bottom: 1px solid rgba(229, 231, 235, 1);"
+                  >
+                    <span class="fnt-size3">
+                      Your account has been deactivated. You will no longer have
+                      access to POS and admin applications. To resume usage,
+                      please contact us at
+                      <a
+                        style="color: rgb(37, 99, 236);"
+                        href="mailto:"
+                      >({{support_email}})</a>
+                    </span>
+                  </p>
+                </td>
+              </tr>
+            </table>
+            <!-- footer -->
+            <table style="width: 100%; padding: 1em;">
+              <tr>
+                <td>
+                  <p
+                    style="font-family: 'Poppins', sans-serif; color: rgba(107, 114, 128, 1); font-weight: 500; text-align: center; font-size: 0.8rem;"
+                  >
+                    You received this email because you are a customer with
+                    eezzy POS.
+                  </p>
+                </td>
+              </tr>
+              <!-- terms links -->
+              <tr>
+                <td
+                  class="fsi"
+                  style="cursor: pointer; font-weight: 500; font-family: 'Poppins', sans-serif;"
+                >
+                  <div style="display: table; margin: 0 auto">
+                    <a
+                      class="row"
+                      style="color: rgb(37, 99, 236); display: table-cell"
+                      href="{{website_url_link}}/privacy-policy"
+                    >
+                      Privacy Policy
+                    </a>
+                    <span
+                      class="bar-space bar"
+                      style="padding: 0 3px; color: black"
+                    >|</span>
+                    <a
+                      class="row"
+                      style="color: rgb(37, 99, 236); display: table-cell"
+                      href="{{website_url_link}}"
+                    >
+                      Website
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

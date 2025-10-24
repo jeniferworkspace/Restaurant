@@ -1,0 +1,69 @@
+{
+  "Hello World": "வணக்கம் உலகம்",
+  "Hello": "வணக்கம்",
+  "System Error": {
+    "code": "1000",
+    "message": "கணினி பிழை",
+    "description": "தரவுத்தளத்தை சரிபார்க்கவும்"
+  },
+  "Not Authorized": {
+    "code": "1001",
+    "message": "அங்கீகரிக்கப்படவில்லை",
+    "description": "இந்த பயன்பாட்டைப் பயன்படுத்த உங்களுக்கு அங்கீகாரம் இல்லை"
+  },
+  "Forbidden": {
+    "code": "1002",
+    "message": "உங்கள் அணுகல் தடைசெய்யப்பட்டுள்ளது"
+  },
+  "Success": {
+    "code": "0001",
+    "message": "வெற்றி"
+  },
+  "Check Credentials": {
+    "code": "1003",
+    "message": "தவறான பயனர் பெயர் அல்லது கடவுச்சொல்",
+    "description": "உங்கள் உள்ளீட்டைச் சரிபார்க்கவும். தவறான பயனர்பெயர் அல்லது கடவுச்சொல் காரணமாக உள்நுழைய முடியவில்லை"
+  },
+  "Avatar Upload Failed": {
+    "code": "1004",
+    "message": "அவதார் பதிவேற்றம் தோல்வியுற்றது"
+  },
+  "Invalid Parameter": {
+    "code": "1005",
+    "message": "Check your input parameters"
+  },
+  "Bad Request": {
+    "code": "1005",
+    "message": "தவறான கோரிக்கை"
+  },
+  "Avatar Upload Success": {
+    "code": "0002",
+    "message": "அவதார் வெற்றிகரமாக பதிவேற்றப்பட்டது!"
+  },
+  "Saved Successfully": {
+    "code": "0003",
+    "message": "வெற்றிகரமாக சேமிக்கப்பட்டது!"
+  },
+  "Deleted Successfully": {
+    "code": "0004",
+    "message": "வெற்றிகரமாக நீக்கப்பட்டது!"
+  },
+  "Updated Successfully": {
+    "code": "200",
+    "message": "வெற்றிகரமாக புதுப்பிக்கப்பட்டது!"
+  },
+  "Inserted Successfully": {
+    "code": "201",
+    "message": "வெற்றிகரமாக செருகப்பட்டது!"
+  },
+  "Error while Inserting": {
+    "code": "1000",
+    "message": "வெற்றிகரமாக செருகப்படவில்லை!"
+  },
+  "Not Found": {
+    "code": "404",
+    "message": "பதிவு கிடைக்கவில்லை!"
+  },
+  "Delete Status": "0004",
+  "Delete Message": "வெற்றிகரமாக நீக்கப்பட்டது!"
+}

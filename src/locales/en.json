@@ -1,0 +1,119 @@
+{
+  "Success": {
+    "code": "0001",
+    "message": "Success",
+    "description": ""
+  },
+  "Avatar Upload Success": {
+    "code": "0002",
+    "message": "Avatar uploaded successfully!",
+    "description": ""
+  },
+  "Saved Successfully": {
+    "code": "0003",
+    "message": "Saved successfully!",
+    "description": ""
+  },
+  "Deleted Successfully": {
+    "code": "0004",
+    "message": "Deleted Successfully!",
+    "description": ""
+  },
+  "Updated Successfully": {
+    "code": "200",
+    "message": "Updated Successfully!",
+    "description": ""
+  },
+  "Inserted Successfully": {
+    "code": "201",
+    "message": "Inserted Successfully!",
+    "description": ""
+  },
+  "Valid Coupon": {
+    "code": "0001",
+    "message": "Valid Coupon",
+    "description": ""
+  },
+  "No Content": {
+    "code": "204",
+    "message": "No Content",
+    "description": ""
+  },
+
+  "Not Authorized": {
+    "code": "1001",
+    "message": "Not Authorized",
+    "description": "You are not authorized to use the application. Login/Register to continue"
+  },
+  "Forbidden": {
+    "code": "1002",
+    "message": "Your access Forbidden",
+    "description": ""
+  },
+  "Check Credentials": {
+    "code": "1003",
+    "message": "Invalid UserId or Password",
+    "description": "Invalid user name or password."
+  },
+  "Invalid Parameter": {
+    "code": "1005",
+    "message": "Check your input parameters",
+    "description": ""
+  },
+  "Bad Request": {
+    "code": "1005",
+    "message": "Invalid Arguemnets or Missing",
+    "description": ""
+  },
+  "Not Found": {
+    "code": "404",
+    "message": "Record not found!",
+    "description": ""
+  },
+  "Invalid Coupon": {
+    "code": "404",
+    "message": "Invalid Coupon",
+    "description": ""
+  },
+  "Too Many Requests": {
+    "code": "429",
+    "message": "Too Many Requests!",
+    "description": ""
+  },
+
+  "Internal Server Error": {
+    "code": "500",
+    "message": "Internal Server Error",
+    "description": "Internal Server Error"
+  },
+  "System Error": {
+    "code": "1000",
+    "message": "System Error",
+    "description": "System or DB error"
+  },
+  "Avatar Upload Failed": {
+    "code": "1004",
+    "message": "Image Upload Failed",
+    "description": ""
+  },
+  "Error while Inserting": {
+    "code": "1000",
+    "message": "Not Inserted Successfully!",
+    "description": ""
+  },
+  "Unprocessable Entity": {
+    "code": "422",
+    "message": "Field Missing",
+    "description": ""
+  },
+  "Method Not Allowed": {
+    "code": "405",
+    "message": "Method Not Allowed",
+    "description": ""
+  },
+  "Already Reported": {
+    "code": "ER_DUP_ENTRY",
+    "message": "Already exits",
+    "description": ""
+  }
+}

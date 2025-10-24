@@ -1,0 +1,175 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{outlet_name}} - Refund Successful</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <div class="refund-success" style="max-width: 800px; margin: 0 auto">
+      <div style="padding: 15px; background-color: rgb(243, 244, 246)">
+        <div
+          style="
+            background: url('{{base_url}}registration-bg.png');
+            background-position: top left;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-color: white;
+          "
+        >
+          <table
+            align="center"
+            style="width: 100%; padding: 50px 0; border-radius: 6px"
+          >
+            <!-- Logo -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <img
+                  src="{{base_url}}{{website_logo}}"
+                  alt="Logo"
+                  width="120px"
+                  height="auto"
+                />
+              </td>
+            </tr>
+            <!-- Customer Name -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 30px">
+                <p
+                  style="
+                    color: rgb(107, 114, 128);
+                    font-size: 18px;
+                    line-height: 18px;
+                    font-weight: 500;
+                    font-family: 'Poppins', sans-serif;
+                  "
+                >
+                  Dear
+                  {{name}},
+                </p>
+              </td>
+            </tr>
+            <!-- Refund Message -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <h4
+                  style="
+                    font-size: 20px;
+                    font-weight: 500;
+                    color: rgb(107, 114, 128);
+                    font-family: 'Poppins', sans-serif;
+                    max-width: 650px;
+                    margin: 0 auto;
+                  "
+                >
+                  We are writing to inform you that your refund of
+                  <span
+                    style="color: rgb(34, 197, 94); font-weight: 600"
+                  >{{amount}}</span>
+                  for order
+                  <span style="font-weight: 600">#{{order_no}}</span>
+                  has been successfully processed.
+                </h4>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; padding-bottom: 40px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(107, 114, 128);
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 24px;
+                    max-width: 454px;
+                    margin: 0 auto;
+                  "
+                >
+                  The refunded amount will reflect in your account within 3–5
+                  business days depending on your bank or payment method.
+                  <br /><br />
+                  Thank You.
+                </p>
+              </td>
+            </tr>
+            <!-- Table Border -->
+            <tr>
+              <td style="padding-bottom: 20px">
+                <div
+                  style="
+                    width: 95%;
+                    margin: 0 auto;
+                    text-align: center;
+                    border-bottom: 1px solid rgb(229, 231, 235);
+                  "
+                ></div>
+              </td>
+            </tr>
+            <!-- Footer -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 5px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(107, 114, 128);
+                    font-weight: 400;
+                    font-size: 13px;
+                    line-height: 24px;
+                  "
+                >
+                  You received this email because you placed an order with
+                  {{outlet_name}}.
+                </p>
+              </td>
+            </tr>
+            <!-- terms links -->
+            <tr>
+              <td class="fsi" style="">
+                <div style="display: table; margin: 0 auto">
+                  <a
+                    style="
+                      color: rgb(37, 99, 236);
+                      display: table-cell;
+                      font-size: 13px;
+                      line-height: 24px;
+                      font-weight: 400;
+                      font-family: 'Poppins', sans-serif;
+                    "
+                    href="{{restaurant_website_url}}/privacy-policy"
+                  >
+                    Privacy Policy
+                  </a>
+                  <span
+                    class="bar-space bar"
+                    style="padding: 0 3px; color: black"
+                  >|</span>
+                  <a
+                    style="
+                      color: rgb(37, 99, 236);
+                      display: table-cell;
+                      font-size: 13px;
+                      line-height: 24px;
+                      font-weight: 400;
+                      font-family: 'Poppins', sans-serif;
+                    "
+                    href="{{restaurant_website_url}}"
+                  >
+                    Website</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

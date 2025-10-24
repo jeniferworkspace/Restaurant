@@ -1,0 +1,16 @@
+
+
+import { gql } from "@apollo/client"; export const
+{{queryName}}
+= gql` query getAll{{componentName}}
+{ getAll{{componentName}}
+{
+{{fieldsObj}}
+} } `; import { gql } from "@apollo/client"; export const
+{{queryName}}
+= gql` mutation add{{componentName}}( $first_name: String! $last_name: String!
+$email: String! $role_id: ID! $password: String ) { add{{componentName}}( email:
+$email first_name: $first_name last_name: $last_name password: $password
+role_id: $role_id ) {
+{{fieldsObj}}
+} } `;

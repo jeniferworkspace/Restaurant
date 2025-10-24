@@ -1,0 +1,582 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{outlet_name}} - Order create</title>
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <!-- internal style -->
+    <style>
+      /* reset the default values */ * { margin: 0; padding: 0; box-sizing:
+      border-box; }
+    </style>
+  </head>
+  <body>
+      <!-- Debugging: Render the order_item array as JSON -->
+  {{!-- <pre>{{{json order_item}}}</pre> --}}
+    <div class="order-status" style="max-width: 750px; margin: 0 auto">
+      <div style="padding: 8px; background-color: rgb(243, 244, 246)">
+        <!-- main content -->
+        <div
+          style="
+            background: url('./success-bg.png');
+            background-position: top left;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-color: white;
+          "
+        >
+          <table
+            align="center"
+            style="width: 100%; padding: 50px 0; border-radius: 6px"
+          >
+            <!-- Logo -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                 <img
+                    src="{{base_url}}{{website_logo}}"
+                    alt="Logo"
+                    width="120px"
+                    height="auto"
+                  />
+              </td>
+            </tr>
+            <!-- Customer Name -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 35px">
+                <p
+                  style="
+                    color: rgb(107, 114, 128);
+                    font-size: 24px;
+                    line-height: 24px;
+                    font-weight: 400;
+                    font-family: 'Poppins', sans-serif;
+                  "
+                >
+                  Dear
+                  {{first_name}}
+                  {{last_name}}
+                </p>
+              </td>
+            </tr>
+            <!-- Status Content -->
+            <tr>
+              <td
+                style="
+                  text-align: center;
+                  padding-bottom: 20px;
+                  font-size: 36px;
+                  font-weight: 600;
+                  color: rgb(55, 65, 81);
+                  font-family: 'Poppins', sans-serif;
+                "
+              >
+                Order Placed
+                <br />
+                <span style="color: rgb(16, 185, 129)">Successfully</span>
+              </td>
+            </tr>
+            <!-- Order Date -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(156, 163, 175);
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 21px;
+                  "
+                >
+                  {{address}}
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(156, 163, 175);
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 21px;
+                  "
+                >
+                 {{#if "order_deliver_type == 'pickup'"}}
+                    Order Type / Time: (Pickup - {{order_deliver_time}})
+                  {{else if "order_deliver_type == 'delivery'"}}
+                    Order Type / Time: (Delivery - {{order_deliver_time}})
+                  {{/if}}
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(156, 163, 175);
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 21px;
+                  "
+                >
+                  Mobile: {{person_mobile}}
+                </p>
+              </td>
+            </tr>
+            <!-- Order Infos  -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <table
+                  style="
+                    width: 93%;
+                    margin: 0 auto;
+                    padding-bottom: 20px;
+                    border: 1px solid rgb(229, 231, 235);
+                    background-color: rgb(255, 255, 255);
+                    border-collapse: collapse;
+                    border-radius: 6px;
+                    box-shadow: 0px 8px 19px 0px rgba(64, 122, 245, 0.11);
+                  "
+                >
+                  <tr>
+                    <th
+                      style="
+                        padding: 10px 10px;
+                        background-color: rgb(88, 80, 255);
+                        color: rgb(255, 255, 255);
+                        font-size: 14px;
+                        text-align: left;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      List of Items
+                    </th>
+                    <th
+                      style="
+                        padding: 15px 8px;
+                        background-color: rgb(88, 80, 255);
+                        color: rgb(255, 255, 255);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: center;
+                      "
+                    >
+                      Qty
+                    </th>
+                    <th
+                      style="
+                        padding: 15px 6px;
+                        background-color: rgb(88, 80, 255);
+                        color: rgb(255, 255, 255);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: center;
+                      "
+                    >
+                      Rate
+                    </th>
+                    <th
+                      style="
+                        padding: 10px 8px;
+                        text-align: right;
+                        background-color: rgb(88, 80, 255);
+                        color: rgb(255, 255, 255);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 400;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      Amount
+                    </th>
+                    {{#each order_item}}
+                      <tr>
+                        <td style="padding: 8px 10px; background-color: rgb(255, 255, 255); color: rgba(75, 85, 99, 1); font-size: 14px; line-height: 24px; font-weight: 400; text-align: left; text-transform: capitalize; word-break: break-word; font-family: 'Poppins', sans-serif; border-collapse: collapse; border: 1px solid rgb(229, 231, 235);">
+                          {{prod_name}}
+                        </td>
+                        <td style="padding: 8px 10px; background-color: rgb(255, 255, 255); color: rgba(75, 85, 99, 1); font-size: 14px; line-height: 24px; font-weight: 400; font-family: 'Poppins', sans-serif; border-collapse: collapse; border: 1px solid rgb(229, 231, 235); text-align: center;">
+                          {{quantity}}
+                        </td>
+                        <td style="padding: 8px 8px; background-color: rgb(255, 255, 255); color: rgba(75, 85, 99, 1); font-size: 14px; line-height: 24px; font-weight: 400; font-family: 'Poppins', sans-serif; border-collapse: collapse; border: 1px solid rgb(229, 231, 235); text-align: center;">
+                          {{price}}
+                        </td>
+                        <td style="padding: 8px 20px; text-align: right; background-color: rgb(255, 255, 255); color: rgba(75, 85, 99, 1); font-size: 14px; line-height: 24px; font-weight: 400; font-family: 'Poppins', sans-serif; border-collapse: collapse; border: 1px solid rgb(229, 231, 235);">
+                          {{totalPrice}}
+                        </td>
+                      </tr>
+                    {{/each}}
+                  <tr>
+                    <td colspan="2" rowspan="7"></td>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Subtotal
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{sub_total}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Tax
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{tax}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Tip ({{tip_percentage}}%)
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{tip_amount}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Delivery Charges 
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{delivery_charge}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Coupon Discount 
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{discount}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Discount @ {{mgnt_disc_pct}} %
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{mgnt_disc_amt}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 8px 10px;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 16px;
+                        line-height: 24px;
+                        font-weight: 600;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                        text-align: left;
+                      "
+                    >
+                      Total
+                    </td>
+                    <td
+                      style="
+                        padding: 8px 20px;
+                        text-align: right;
+                        background-color: rgb(255, 255, 255);
+                        color: rgba(75, 85, 99, 1);
+                        font-size: 16px;
+                        line-height: 24px;
+                        font-weight: 600;
+                        font-family: 'Poppins', sans-serif;
+                        border-collapse: collapse;
+                        border: 1px solid rgb(229, 231, 235);
+                      "
+                    >
+                      {{total}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Greetings  -->
+            <tr>
+              <td
+                style="
+                  text-align: center;
+                  padding-bottom: 20px;
+                  font-size: 36px;
+                  font-weight: 600;
+                  color: rgb(55, 65, 81);
+                  font-family: 'Poppins', sans-serif;
+                "
+              >
+                Thanks For Your
+                <span style="color: rgb(88, 80, 255)">Purchase</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; padding-bottom: 40px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(107, 114, 128);
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 24px;
+                    max-width: 454px;
+                    margin: 0 auto;
+                    padding-left: 5px;
+                    padding-right: 5px;
+                  "
+                >
+                  We are delighted for your purchase! We know you’re going to
+                  love it. You can track your order here, review us here or shop
+                  again here.
+                </p>
+              </td>
+            </tr>
+            <!-- Table Border -->
+            <tr>
+              <td style="padding-bottom: 20px">
+                <div
+                  style="
+                    width: 95%;
+                    margin: 0 auto;
+                    text-align: center;
+                    border-bottom: 1px solid rgb(229, 231, 235);
+                  "
+                ></div>
+              </td>
+            </tr>
+            <!-- Table Footer -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 5px">
+                <p
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(107, 114, 128);
+                    font-weight: 400;
+                    font-size: 13px;
+                    line-height: 24px;
+                    padding-left: 5px;
+                    padding-right: 5px;
+                  "
+                >
+                  You received this email because you are customer with {{outlet_name}}.
+                </p>
+              </td>
+            </tr>
+            <!-- terms links -->
+            <tr>
+              <td class="fsi" style="">
+                <div style="display: table; margin: 0 auto">
+                  <a
+                    style="
+                      color: rgb(37, 99, 236);
+                      display: table-cell;
+                      font-size: 13px;
+                      line-height: 24px;
+                      font-weight: 400;
+                      font-family: 'Poppins', sans-serif;
+                    "
+                    href= "{{restaurant_website_url}}/privacy-policy"
+                  >
+                    Privacy Policy
+                  </a>
+                  <span
+                    class="bar-space bar"
+                    style="padding: 0 3px; color: black"
+                  >|</span>
+                  <a
+                    style="
+                      color: rgb(37, 99, 236);
+                      display: table-cell;
+                      font-size: 13px;
+                      line-height: 24px;
+                      font-weight: 400;
+                      font-family: 'Poppins', sans-serif;
+                    "
+                    href="{{restaurant_website_url}}"
+                  >
+                    Website</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

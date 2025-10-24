@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EezzyPos - Domain Registration Email</title>
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <!-- internal style -->
+    <style>
+      /* reset the default values */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="domain-registration" style="max-width: 800px; margin: 0 auto">
+      <div style="padding: 15px; background-color: rgb(243, 244, 246)">
+        <!-- main content -->
+        <div
+          style="
+            background: url('{{base_url}}registration-bg.png');
+            background-position: top left;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-color: white;
+          "
+        >
+          <table
+            align="center"
+            style="width: 100%; padding: 50px 0; border-radius: 6px"
+          >
+            <!-- Logo -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+               <img
+                  src= {{#if (eq table_book '1')}} "{{base_url}}{{website_logo}}" {{else}}"{{base_url}}header-logo.png"{{/if}}
+                  alt="Logo"
+                  width={{#if (eq table_book '1')}} "120px" {{else}}"200px"{{/if}}
+                  height={{#if (eq table_book '1')}} "auto" {{else}}"50px"{{/if}}
+                />
+              </td>
+            </tr>
+            <!-- Registration Content -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <h4
+                  style="
+                    font-size: 20px;
+                    font-weight: 500;
+                    color: rgb(107, 114, 128);
+                    font-family: 'Poppins', sans-serif;
+                    max-width: 650px;
+                    margin: 0 auto;
+                  "
+                >
+                  {{#if (and (eq table_book '1') (eq mail_from 'website'))}}
+                    A new table reservation has been booked by {{customer_name}} for {{date}} at {{time}}. 
+                    Please confirm the booking status.
+                  {{else if (eq table_book '1')}}
+                    Your table reservation for {{date}} at {{time}} is
+                  {{else}}
+                    Your restaurant's domain has been registered for online order processing
+                  {{/if}}
+                  <br />
+                  <span
+                    style="
+                      color: rgb(16, 185, 129);
+                      font-size: 36px;
+                      font-weight: 600;
+                    "
+                  >
+                    {{#if (and (eq table_book '1') (eq mail_from 'website'))}}
+                      <!-- Leave it empty like your original code -->
+                    {{else if (and (eq is_pos '0') (eq status 'Cancelled'))}}
+                      Cancelled
+                    {{else if (eq table_book '1')}}
+                      {{status}}
+                    {{else}}
+                      Successfully.
+                    {{/if}}
+                  </span>
+                  {{#if (and (eq table_book '1') (eq table_id 0))}}
+                    <!-- Empty string as in your original code -->
+                    {{else if (eq table_book '1')}}
+                     <br> 
+                    <span
+                      style="
+                        font-size: 20px;
+                        font-family: 'Poppins', sans-serif;
+                      "
+                    >
+                      <b>Table:</b> ( {{floor_name}}, {{area_name}}, {{table_name}} )
+                    </span>
+                    {{else}}
+                  {{/if}}
+                </h4>
+              </td>
+            </tr>
+
+            <!-- Domain URL or Table Info -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 40px">
+                <div
+                  style="
+                    font-family: 'Poppins', sans-serif;
+                    color: rgb(107, 114, 128);
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 24px;
+                    max-width: 500px;
+                    margin: 0 auto;
+                  "
+                >
+                  {{#if "table_book == '1'"}}
+                   
+                  {{else}}
+                    Domain:
+                    <a
+                      href="{{#if custom_domain}}{{website_url}}{{else}}{{base_url}}ezyorder/?name={{website_url}}{{/if}}"
+                      style="text-decoration: none; font-weight: 500; color: rgb(37, 99, 236);"
+                    >
+                      {{#if custom_domain}}{{website_url}}{{else}}{{base_url}}ezyorder/?name={{website_url}}{{/if}}
+                    </a>
+                  {{/if}}
+                </div>
+              </td>
+            </tr>
+            <!-- Table Border -->
+            <tr>
+              <td style="padding-bottom: 20px">
+                <div
+                  style="
+                    width: 95%;
+                    margin: 0 auto;
+                    text-align: center;
+                    border-bottom: 1px solid rgb(229, 231, 235);
+                  "
+                ></div>
+              </td>
+            </tr>
+            <!-- Footer -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 5px">
+                  {{#if (and (eq table_book '1') (eq mail_from 'website'))}}
+                    <!-- Empty string, no HTML rendered -->
+                  {{else}}
+                    <p
+                      style="
+                        font-family: 'Poppins', sans-serif;
+                        color: rgb(107, 114, 128);
+                        font-weight: 400;
+                        font-size: 13px;
+                        line-height: 24px;
+                      "
+                    >
+                      You received this email because you are a customer with 
+                      {{#if (eq table_book '1')}}
+                        {{outlet_name}}
+                      {{else}}
+                        EEZZY POS.
+                      {{/if}}.
+                    </p>
+                  {{/if}}
+              </td>
+            </tr>
+            <!-- terms links -->
+              {{#if (and (eq table_book '1') (eq mail_from 'website'))}}
+              {{else}}
+                <tr>
+                  <td class="fsi" style="">
+                    <div style="display: table; margin: 0 auto">
+                      <a
+                        style="
+                          color: rgb(37, 99, 236);
+                          display: table-cell;
+                          font-size: 13px;
+                          line-height: 24px;
+                          font-weight: 400;
+                          font-family: 'Poppins', sans-serif;
+                        "
+                        href={{#if "table_book == '1'"}} "{{restaurant_website_url}}/privacy-policy" {{else}} "{{website_url_link}}/privacy-policy"  {{/if}}
+                      >
+                        Privacy Policy </a
+                      ><span class="bar-space bar" style="padding: 0 3px; color: black">|</span>
+                      <a
+                        style="
+                          color: rgb(37, 99, 236);
+                          display: table-cell;
+                          font-size: 13px;
+                          line-height: 24px;
+                          font-weight: 400;
+                          font-family: 'Poppins', sans-serif;
+                        "
+                        href={{#if "table_book == '1'"}} "{{restaurant_website_url}}" {{else}} "{{website_url_link}}"  {{/if}} 
+                      >
+                        Website
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              {{/if}}.
+            {{#if "table_book == '1'"}}
+          {{!--   <tr>
+              <td style="text-align: center; padding-bottom: 5px">
+                <p sstyle="
+                      font-family: 'Poppins', sans-serif;
+                      color: rgb(107, 114, 128);
+                      font-weight: 400;
+                      font-size: 11px;
+                      line-height: 24px;
+                    ">( Powered by EEZZY POS )</p>
+              </td>
+            </tr> --}}
+            {{else}}
+            {{/if}}
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

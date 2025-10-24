@@ -1,0 +1,15 @@
+/* Copyright (C) efficientworks.co.uk - All Rights Reserved
+ * Unauthorized copying of this file, via any medium is strictly prohibited
+ * Proprietary and confidential
+ * Written by Jose <josephvijayakumar.j@gmail.com>, Auto Generated Code; August 2021
+ */
+
+import { GraphQLList } from "graphql";
+{{{imports}}}
+
+export const {{query_name}} = {
+  type: new GraphQLList({{typedef}}),
+  resolve() {
+    return {{table}}.find();
+  },
+};

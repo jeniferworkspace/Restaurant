@@ -1,0 +1,229 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{outlet_name}} - Registration</title>
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <!-- internal style -->
+    <style>
+      /* reset the default values */ * { margin: 0; padding: 0; box-sizing:
+      border-box; }
+    </style>
+  </head>
+  <body>
+    <div class="order-status" style="max-width: 750px; margin: 0 auto">
+      <div style="padding: 10px; background-color: rgb(243, 244, 246)">
+        <!-- main content -->
+        <div
+          style="background: url('{{base_url}}registration-bg.png');            background-position: top left;            background-size: contain;            background-repeat: no-repeat;            background-color: white;          "
+        >
+          <table
+            align="center"
+            style="width: 100%; padding: 50px 0; border-radius: 6px"
+          >
+            <!-- Logo -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <div style="object-fit: fill;">
+                  <img
+                    src="{{base_url}}{{website_logo}}"
+                    alt="Logo"
+                    width="120px"
+                    height="auto"
+                  />
+                </div>
+
+              </td>
+            </tr>
+            <!-- Customer Name -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <p
+                  style="                    color: rgb(107, 114, 128);                    font-size: 18px;                    line-height: 24px;                    font-weight: 400;                    font-family: 'Poppins', sans-serif;                  "
+                >
+                  Dear
+                  {{first_name}}
+                  {{last_name}},
+                </p>
+              </td>
+            </tr>
+            <!-- Status Content -->
+            <tr>
+              <td
+                style="                  text-align: center;                  padding-bottom: 20px;                  font-size: 30px;                  font-weight: 600;                  color: rgb(55, 65, 81);                  font-family: 'Poppins', sans-serif;                "
+              >
+                Your Registration is
+                <br />
+                <span style="color: rgb(16, 185, 129)">Successful</span>
+              </td>
+            </tr>
+            <!-- Register Date -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 20px">
+                <p
+                  style="                    font-family: 'Poppins', sans-serif;                    color: rgb(156, 163, 175);                    font-weight: 500;                    font-size: 14px;                
+                           line-height: 21px;                  "
+                > {{currentDate}} </p>
+              </td>
+            </tr>
+            <!-- User Infos  -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 40px">
+                <table
+                  style="                    width: 80%;                    margin: 0 auto;                    padding-bottom: 20px;                    border: 1px solid rgb(229, 231, 235);                    background-color: rgb(255, 255, 255);                    border-collapse: collapse;                    border-radius: 6px;                    box-shadow: 0px 8px 19px 0px rgba(64, 122, 245, 0.11);                  "
+                >
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                  
+                                 color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                        text-transform: capitalize;               
+                                 "
+                    > First name </th>
+                    <td
+                      style="                  
+                                 padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                    
+                                 font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;            
+                                 font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                      "
+                    > {{first_name}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);           
+                                 color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                        text-transform: capitalize;                      "
+                    > Last name </th>
+                    <td
+                      style="            
+                                 padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);              
+                                 font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                      "
+                    > {{last_name}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);           
+                                 color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                        text-transform: capitalize;                      "
+                    > Mobile number </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);          
+                                 font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                      "
+                    > {{mobile}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                       
+                                 line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                        text-transform: capitalize;                      "
+                    > mail id </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                      "
+                    > {{email}} </td>
+                  </tr>
+                  {{!-- <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;             
+                                 border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                       
+                                 text-transform: capitalize;                      "
+                    > Country </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;             
+                                 text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                   
+                                 border: 1px solid rgb(229, 231, 235);                      "
+                    > {{country}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;           
+                                 border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                     
+                                 text-transform: capitalize;                      "
+                    > State </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;             
+                                 text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                   
+                                 border: 1px solid rgb(229, 231, 235);                      "
+                    > {{state}} </td>
+                  </tr> --}}
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                 
+                                 text-transform: capitalize;                      "
+                    > City </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;          
+                                 text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                
+                                 border: 1px solid rgb(229, 231, 235);                      "
+                    > {{city}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;                
+                                 text-transform: capitalize;                      "
+                    > postcode </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                        
+                                 color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;            
+                                 border: 1px solid rgb(229, 231, 235);                      "
+                    > {{zipcode}} </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="                        padding: 10px 20px;                        background-color: rgb(255, 255, 255);                        color: rgba(75, 85, 99, 1);                        font-size: 14px;                        text-align: left;                        line-height: 24px;                        font-weight: 400;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;                        border: 1px solid rgb(229, 231, 235);                        width: 45%;              
+                                 text-transform: capitalize;                      "
+                    > Address </th>
+                    <td
+                      style="                        padding: 8px 20px;                        background-color: rgb(255, 255, 255);                      
+                                 color: rgba(75, 85, 99, 1);                        font-size: 14px;                        line-height: 24px;                        font-weight: 600;                        text-align: left;                        font-family: 'Poppins', sans-serif;                        border-collapse: collapse;          
+                                 border: 1px solid rgb(229, 231, 235);                      "
+                    > {{address1}} </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding-bottom: 20px">
+                <div
+                  style="                    width: 95%;                    margin: 0 auto;                    text-align: center;                    border-bottom: 1px solid rgb(229, 231, 235);                  "
+                ></div>
+              </td>
+            </tr>
+            <!-- Table Footer -->
+            <tr>
+              <td style="text-align: center; padding-bottom: 5px">
+                <p
+                  style="                    font-family: 'Poppins', sans-serif;                    color: rgb(107, 114, 128);                    font-weight: 400;                    font-size: 13px;                    line-height: 24px;                  "
+                >
+                  You received this email because you are customer with
+                  {{outlet_name}}.
+                </p>
+              </td>
+            </tr>
+            <!-- terms links -->
+            <tr>
+              <td class="fsi" style="">
+                <div style="display: table; margin: 0 auto">
+                  <a
+                    style="                      color: rgb(37, 99, 236);                      display: table-cell;                      font-size: 13px;                      line-height: 24px;                      font-weight: 400;                      font-family: 'Poppins', sans-serif;                    "
+                    href="{{restaurant_website_url}}/privacy-policy"
+                  > Privacy Policy </a>
+                  <span
+                    class="bar-space bar"
+                    style="padding: 0 3px; color: black"
+                  >|</span>
+                  <a
+                    style="                      color: rgb(37, 99, 236);               
+                           display: table-cell;                      font-size: 13px;                      line-height: 24px;                      font-weight: 400;            
+                           font-family: 'Poppins', sans-serif;                    "
+                    href="{{restaurant_website_url}}"
+                  > Website</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
